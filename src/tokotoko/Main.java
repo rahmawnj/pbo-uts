@@ -24,14 +24,13 @@ public class Main {
         boolean berjalan = true;
         while (berjalan) {
             tampilkanDashboard();
-            int pilihan = bacaInt("Pilih menu [0-5] : ", 0, 5);
+            int pilihan = bacaInt("Pilih menu [0-4] : ", 0, 4);
 
             switch (pilihan) {
-                case 1 -> tambahPegawaiTetap();
-                case 2 -> tambahPegawaiHarian();
-                case 3 -> tampilkanSemuaPegawai();
-                case 4 -> cariPegawai();
-                case 5 -> tampilkanLaporan();
+                case 1 -> menuTambahPegawai();
+                case 2 -> tampilkanSemuaPegawai();
+                case 3 -> cariPegawai();
+                case 4 -> tampilkanLaporan();
                 case 0 -> {
                     tampilkanJudul("KELUAR APLIKASI");
                     System.out.println(HIJAU + "Terima kasih telah menggunakan aplikasi." + RESET);
@@ -66,13 +65,37 @@ public class Main {
         System.out.println("  Total Pengeluaran   : " + formatRupiah(totalGaji()));
         garisTengah();
         System.out.println(KUNING + "  MENU UTAMA" + RESET);
-        System.out.println("  [1] Tambah Pegawai Tetap");
-        System.out.println("  [2] Tambah Pegawai Harian");
-        System.out.println("  [3] Daftar Semua Pegawai");
-        System.out.println("  [4] Cari Data Pegawai");
-        System.out.println("  [5] Laporan Penggajian");
+        System.out.println("  [1] Tambah Pegawai");
+        System.out.println("  [2] Daftar Semua Pegawai");
+        System.out.println("  [3] Cari Data Pegawai");
+        System.out.println("  [4] Laporan Penggajian");
         System.out.println("  [0] Keluar Aplikasi");
         garisBawah();
+    }
+
+    private static void menuTambahPegawai() {
+        boolean kembali = false;
+        while (!kembali) {
+            tampilkanJudul("PILIH JENIS PEGAWAI");
+            System.out.println("  [1] Pegawai Tetap");
+            System.out.println("  [2] Pegawai Harian");
+            System.out.println("  [0] Kembali ke Menu Utama");
+            garisBawah();
+
+            int pilihan = bacaInt("Pilih jenis pegawai [0-2] : ", 0, 2);
+            switch (pilihan) {
+                case 1 -> {
+                    tambahPegawaiTetap();
+                    kembali = true;
+                }
+                case 2 -> {
+                    tambahPegawaiHarian();
+                    kembali = true;
+                }
+                case 0 -> kembali = true;
+                default -> pesanError("Pilihan jenis pegawai tidak tersedia.");
+            }
+        }
     }
 
     private static void tambahPegawaiTetap() {
